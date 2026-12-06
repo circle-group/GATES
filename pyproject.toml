@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gates"
+version = "0.0.1.dev0"
+description = "Experiments and matrix-free spectral methods for Generalization at the Edge of Stability"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "LICENSE-Apache-2.0"]
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6.0",
+    "numpy>=2.2.4",
+    "scipy>=1.15.2",
+    "matplotlib>=3.10.1",
+    "jaxtyping>=0.3.2",
+]
+
+[project.optional-dependencies]
+experiments = [
+    "einops", "torchvision", "fire", "ripser", "loguru", "tqdm", "pydantic",
+    "pytest", "wandb", "giotto-ph", "scikit-learn", "timm",
+    "transformers>=5.3.0", "evaluate", "accelerate>=0.12.0", "datasets>=2.14.0",
+    "sentencepiece!=0.1.92", "protobuf",
+]
+dev = ["pytest", "coverage"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gates", "ifs_svd", "ifs_svd.*"]
+
+[tool.setuptools.package-data]
+gates = ["scripts/*.sh", "scripts/*.batch"]
